@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nishant Ubarhande — Data Engineer portfolio." />
+  <title>Nishant Ubarhande | Data Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080d18;
+      --panel: #101827;
+      --panel-2: #131f30;
+      --text: #edf3f8;
+      --muted: #9aabba;
+      --line: rgba(190, 211, 230, .13);
+      --accent: #65e6bd;
+      --accent-2: #78a9ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background:
+        radial-gradient(ellipse at 82% 8%, rgba(52, 113, 158, .18), transparent 30%),
+        radial-gradient(ellipse at 12% 35%, rgba(31, 139, 112, .10), transparent 28%),
+        var(--bg);
+      color: var(--text); font-family: "Manrope", sans-serif; line-height: 1.75;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    .mono, .eyebrow, .section-index, .tag, .availability {
+      font-family: "DM Mono", monospace;
+    }
+    .navbar {
+      background: rgba(8, 13, 24, .82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .navbar-brand { color: var(--text); font-weight: 800; letter-spacing: -.06em; }
+    .navbar-brand span { color: var(--accent); }
+    .nav-link { color: #b3c0ce !important; font-size: .88rem; }
+    .nav-link:hover { color: var(--accent) !important; }
+    .navbar-toggler { border-color: var(--line); }
+    .navbar-toggler-icon { filter: invert(1); }
+    .hero { min-height: 690px; display: flex; align-items: center; padding: 125px 0 90px; }
+    .eyebrow { color: var(--accent); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; }
+    .hero h1 {
+      font-size: clamp(3.5rem, 8vw, 6.8rem); line-height: .98;
+      letter-spacing: -.085em; font-weight: 800; margin: 22px 0;
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .hero-subtitle { color: #c4d1dc; font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 600; }
+    .hero-copy { color: var(--muted); max-width: 650px; font-size: 1rem; }
+    .availability { color: var(--muted); font-size: .76rem; letter-spacing: .04em; }
+    .status-dot { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; box-shadow: 0 0 14px var(--accent); }
+    .btn-accent {
+      background: var(--accent); color: #06120f; border: 1px solid var(--accent);
+      border-radius: 8px; padding: 12px 19px; font-weight: 800; font-size: .9rem;
+    }
+    .btn-accent:hover { background: #9af3d6; color: #06120f; border-color: #9af3d6; }
+    .btn-ghost {
+      border: 1px solid var(--line); color: var(--text); border-radius: 8px;
+      padding: 12px 19px; font-weight: 700; font-size: .9rem;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-card {
+      position: relative; max-width: 360px; margin: 35px auto 0; padding: 18px;
+      border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(25,42,60,.95), rgba(12,20,33,.92));
+      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+    }
+    .hero-card::before {
+      content: ""; position: absolute; inset: -1px; border-radius: 22px;
+      background: linear-gradient(135deg, rgba(101,230,189,.45), transparent 45%, rgba(120,169,255,.28));
+      z-index: -1; filter: blur(18px); opacity: .5;
+    }
+    .avatar {
+      height: 385px; border-radius: 14px; overflow: hidden;
+      background: linear-gradient(145deg, #1d3d45, #17253b);
+      display: grid; place-items: center; color: var(--accent); font-size: 5rem; font-weight: 800;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .card-caption { display: flex; justify-content: space-between; gap: 12px; padding: 15px 3px 2px; font-size: .78rem; color: var(--muted); }
+    .card-caption strong { color: var(--text); font-size: .88rem; }
+    .section { padding: 95px 0; border-top: 1px solid var(--line); }
+    .section-index { color: var(--accent); font-size: .75rem; letter-spacing: .13em; }
+    .section-title { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -.07em; margin: 12px 0 22px; }
+    .section-intro { color: var(--muted); max-width: 760px; }
+    .glass {
+      background: linear-gradient(145deg, rgba(19,31,48,.92), rgba(13,22,36,.94));
+      border: 1px solid var(--line); border-radius: 16px; padding: 27px; height: 100%;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .glass:hover { transform: translateY(-5px); border-color: rgba(101,230,189,.42); }
+    .glass h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 17px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag {
+      border: 1px solid rgba(101,230,189,.18); background: rgba(101,230,189,.07);
+      color: #b9f5df; padding: 6px 10px; border-radius: 6px; font-size: .76rem;
+    }
+    .timeline { border-left: 1px solid rgba(101,230,189,.45); margin-left: 8px; padding-left: 28px; }
+    .timeline-entry { position: relative; padding-bottom: 10px; }
+    .timeline-entry::before {
+      content: ""; position: absolute; left: -34px; top: 7px; width: 11px; height: 11px;
+      background: var(--accent); border-radius: 50%; box-shadow: 0 0 15px rgba(101,230,189,.55);
+    }
+    .date { color: var(--accent); font: .75rem "DM Mono", monospace; letter-spacing: .08em; }
+    .muted { color: var(--muted); }
+    .project-card { overflow: hidden; }
+    .project-top {
+      min-height: 190px; border-radius: 11px; margin-bottom: 24px; padding: 22px;
+      background:
+        linear-gradient(135deg, rgba(101,230,189,.15), transparent 60%),
+        repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(170,210,220,.07) 30px),
+        repeating-linear-gradient(90deg, transparent, transparent 29px, rgba(170,210,220,.07) 30px),
+        #101d2c;
+      display: flex; align-items: end; justify-content: space-between;
+    }
+    .project-top .project-code { font: .8rem "DM Mono", monospace; color: var(--accent); }
+    .project-top .wave { color: var(--accent); font-size: 3.2rem; line-height: 1; }
+    .project-card h3 { font-size: 1.55rem; font-weight: 800; letter-spacing: -.04em; }
+    .bullet-list { color: var(--muted); padding-left: 1.1rem; }
+    .bullet-list li { margin-bottom: 8px; }
+    .edu-row { padding: 21px 0; border-bottom: 1px solid var(--line); }
+    .edu-row:last-child { border-bottom: 0; }
+    .score { color: var(--accent); font: .9rem "DM Mono", monospace; white-space: nowrap; }
+    .cert-row { padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .cert-row:last-child { border: 0; }
+    .achievement-number { color: var(--accent); font-size: 3rem; font-weight: 800; letter-spacing: -.08em; line-height: 1; }
+    .contact-panel {
+      background: linear-gradient(120deg, rgba(101,230,189,.12), rgba(120,169,255,.08));
+      border: 1px solid rgba(101,230,189,.22); border-radius: 20px; padding: clamp(28px, 5vw, 55px);
+    }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 25px 0; font-size: .8rem; }
+    @media (max-width: 767px) {
+      .hero { min-height: auto; padding: 105px 0 70px; }
+      .section { padding: 70px 0; }
+      .avatar { height: 230px; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home">NISHANT<span>.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#project">Project</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <div class="eyebrow">Portfolio / 2026</div>
+        <h1>Nishant<br><span class="accent">Ubarhande.</span></h1>
+        <p class="hero-subtitle mb-3">Data Engineer <span class="muted">·</span> Python <span class="muted">·</span> SQL <span class="muted">·</span> Big Data</p>
+        <p class="hero-copy">
+          Information Technology graduate with hands-on Data Engineering internship experience.
+          Interested in building reliable data workflows through ETL, data processing,
+          validation, and analytics.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-accent" href="mailto:ubnishant21@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/ubNishant" target="_blank" rel="noopener">GitHub profile</a>
+        </div>
+        <div class="availability mt-4"><span class="status-dot"></span>BASED IN INDIA · OPEN TO DATA ENGINEERING OPPORTUNITIES</div>
+      </div>
+      <div class="col-lg-4">
+        <div class="hero-card">
+          <div class="avatar">
+            <!-- Put your photo in this folder and name it me.jpeg -->
+            <img src="me.jpeg" alt="Nishant Ubarhande" onerror="this.style.display='none'; this.parentElement.textContent='NU';">
+          </div>
+          <div class="card-caption"><strong>Nishant Ubarhande</strong><span class="mono">DATA / ENGINEERING</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-index">01 — ABOUT ME</div>
+      <h2 class="section-title">Making data work<br>with purpose.</h2>
+      <p class="section-intro">
+        Information Technology graduate with hands-on Data Engineering internship experience
+        and a strong foundation in Python, SQL, PySpark, and Databricks. Skilled in ETL,
+        data processing, data validation, and building reliable data workflows for analytics
+        and machine learning.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-index">02 — TOOLKIT</div>
+      <h2 class="section-title">Technical skills.</h2>
+      <p class="section-intro mb-4">Tools and concepts from my current engineering toolkit.</p>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4"><div class="glass">
+          <h3>Programming</h3><div class="skill-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span></div>
+        </div></div>
+        <div class="col-md-6 col-lg-4"><div class="glass">
+          <h3>Data Engineering</h3><div class="skill-tags"><span class="tag">ETL</span><span class="tag">Data Pipelines</span><span class="tag">Data Cleaning</span><span class="tag">Data Transformation</span><span class="tag">Data Validation</span><span class="tag">Data Warehousing</span></div>
+        </div></div>
+        <div class="col-md-6 col-lg-4"><div class="glass">
+          <h3>Databases</h3><div class="skill-tags"><span class="tag">MySQL</span><span class="tag">SQL Server (SSMS)</span></div>
+        </div></div>
+        <div class="col-md-6 col-lg-4"><div class="glass">
+          <h3>Data Analysis</h3><div class="skill-tags"><span class="tag">Pandas</span><span class="tag">NumPy</span></div>
+        </div></div>
+        <div class="col-md-6 col-lg-4"><div class="glass">
+          <h3>Big Data & Cloud</h3><div class="skill-tags"><span class="tag">PySpark</span><span class="tag">Databricks</span><span class="tag">AWS Fundamentals</span></div>
+        </div></div>
+        <div class="col-md-6 col-lg-4"><div class="glass">
+          <h3>Tools & Core Subjects</h3><div class="skill-tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter Notebook</span><span class="tag">VS Code</span><span class="tag">DBMS</span><span class="tag">Data Structures</span><span class="tag">Operating Systems</span><span class="tag">Computer Networks</span></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-index">03 — EXPERIENCE</div>
+      <h2 class="section-title">Work experience.</h2>
+      <div class="glass">
+        <div class="timeline">
+          <div class="timeline-entry">
+            <div class="date">JUN 2026 — PRESENT</div>
+            <h3 class="h4 fw-bold mt-2 mb-1">Data Engineering Intern</h3>
+            <p class="mb-3">Expert Global Solutions Pvt. Ltd. <span class="muted">(An Alten Company)</span></p>
+            <ul class="bullet-list mb-0">
+              <li>Processed and validated structured datasets to ensure accuracy and consistency.</li>
+              <li>Executed SQL queries for data extraction, validation, and reporting.</li>
+              <li>Assisted in data cleaning, transformation, and loading activities.</li>
+              <li>Performed data quality checks and resolved inconsistencies.</li>
+              <li>Used Python scripts to automate routine data processing tasks.</li>
+              <li>Collaborated with cross-functional teams to maintain reliable data workflows.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="project">
+    <div class="container">
+      <div class="section-index">04 — SELECTED PROJECT</div>
+      <h2 class="section-title">A closer look.</h2>
+      <div class="glass project-card">
+        <div class="project-top">
+          <span class="project-code">PROJECT_001 / AUDIO ANALYSIS</span>
+          <span class="wave" aria-hidden="true">∿</span>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <h3>Deepfake Audio<br>Anomaly Detection</h3>
+            <p class="muted mt-3">Python · Machine Learning · Pandas · NumPy · MySQL · SQL</p>
+          </div>
+          <div class="col-lg-7">
+            <ul class="bullet-list mb-0">
+              <li>Developed an audio anomaly detection system using Python and machine learning.</li>
+              <li>Built preprocessing pipelines for collecting, cleaning, and transforming audio datasets.</li>
+              <li>Performed feature extraction and prepared datasets for model training.</li>
+              <li>Used Pandas and NumPy for data processing and analysis.</li>
+              <li>Designed a MySQL database to store predictions, metadata, and evaluation metrics.</li>
+              <li>Wrote SQL queries for filtering, aggregating, and analysing data.</li>
+              <li>Applied data validation techniques to improve dataset quality.</li>
+              <li>Generated reports and visualisations for model evaluation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-index">05 — BACKGROUND</div>
+      <h2 class="section-title">Education & learning.</h2>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="glass">
+            <h3>Education</h3>
+            <div class="edu-row">
+              <div class="d-flex justify-content-between flex-wrap gap-2">
+                <div><strong>B.E. — Information Technology</strong><div class="muted small">Savitribai Phule Pune University · 2022–2026</div></div>
+                <span class="score">8.15 / 10</span>
+              </div>
+            </div>
+            <div class="edu-row">
+              <div class="d-flex justify-content-between flex-wrap gap-2">
+                <div><strong>Higher Secondary Certificate (HSC)</strong><div class="muted small">Sharad Pawar Junior College · 2022</div></div>
+                <span class="score">80.50%</span>
+              </div>
+            </div>
+            <div class="edu-row">
+              <div class="d-flex justify-content-between flex-wrap gap-2">
+                <div><strong>Secondary School Certificate (SSC)</strong><div class="muted small">Prabodhan Vidyalaya · 2020</div></div>
+                <span class="score">89.80%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="glass mb-3">
+            <h3>Certifications</h3>
+            <div class="cert-row"><strong>Programming in Java</strong><div class="muted small">NPTEL</div></div>
+            <div class="cert-row"><strong>Python Programming</strong><div class="muted small">Udemy</div></div>
+            <div class="cert-row"><strong>Understanding Data Engineering</strong><div class="muted small">DataCamp</div></div>
+          </div>
+          <div class="glass">
+            <div class="achievement-number">50+</div>
+            <h3 class="mt-2 mb-2">Problems solved</h3>
+            <p class="muted small mb-3">SQL and programming problems covering joins, CTEs, window functions, subqueries, and data structures.</p>
+            <a href="https://leetcode.com/u/ubnishant21" target="_blank" rel="noopener">Explore LeetCode profile ↗</a>
+            <hr style="border-color:var(--line)">
+            <p class="muted small mb-0">Bachelor of Engineering CGPA: <strong style="color:var(--text)">8.15 / 10</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-panel">
+        <div class="section-index">06 — CONTACT</div>
+        <h2 class="section-title">Have a data challenge?<br>Let's connect.</h2>
+        <p class="section-intro mb-4">Reach out for professional opportunities, collaboration, or a conversation about data engineering.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-accent" href="mailto:ubnishant21@gmail.com">Email me ↗</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/nishant-ubarhande" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/ubNishant" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://leetcode.com/u/ubnishant21" target="_blank" rel="noopener">LeetCode</a>
+        </div>
+        <p class="muted small mt-4 mb-0">ubnishant21@gmail.com &nbsp;·&nbsp; +91 7517863029</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container d-flex flex-wrap justify-content-between gap-2">
+    <span>© 2026 Nishant Ubarhande</span>
+    <span class="mono">DESIGNED WITH INTENTION.</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
